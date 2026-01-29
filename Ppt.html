@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoLinked: Intelligent Multilingual Content Generation and Analysis</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Calm Neutrals with Teal Accent -->
+    <!-- Application Structure Plan: The SPA is designed as an interactive project showcase, diverging from the linear report structure. It uses a thematic, non-linear layout with a fixed sidebar navigation for easy exploration. Key sections include an Overview, The Challenge, an interactive 'How It Works' diagram, a 'Core Technologies' section, and a 'Live Demo' simulator. This structure was chosen to make the complex technical information tangible and engaging. The interactive demo, in particular, allows users to "experience" the project's workflow, which is far more effective for understanding and retention than reading static text. -->
+    <!-- Visualization & Content Choices: 
+        - Report Info: Project Methodology/Flow Diagram -> Goal: Explain the multi-step process -> Viz/Presentation: Interactive Diagram (HTML/CSS) -> Interaction: Users click on each step to reveal detailed information. Justification: More engaging and less overwhelming than a static image, allowing self-paced learning. Library/Method: Vanilla JS and Tailwind CSS.
+        - Report Info: Problem Statement -> Goal: Highlight the key issues AutoLinked solves -> Viz/Presentation: Card-based layout. -> Interaction: Hover effects to draw attention. Justification: Breaks down the problem into digestible, visually distinct points. Library/Method: Tailwind CSS.
+        - Report Info: Sentiment Analysis Output -> Goal: Demonstrate the analytical capabilities -> Viz/Presentation: Dynamic Doughnut Chart -> Interaction: Buttons to simulate different comment feedback scenarios (e.g., 'Mostly Positive,' 'Mixed'), which dynamically update the chart. Justification: Clearly visualizes data proportions and demonstrates the system's feedback analysis feature in an interactive way. Library/Method: Chart.js.
+        - Report Info: Literature Survey -> Goal: Showcase the foundational research -> Viz/Presentation: Cards for each key technology/paper. Justification: Organizes the underlying technologies into clear, separate components. Library/Method: Tailwind CSS.
+        - CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        .nav-link {
+            transition: all 0.2s ease-in-out;
+        }
+        .nav-link.active {
+            background-color: #14b8a6;
+            color: white;
+            font-weight: 600;
+        }
+        .nav-link:not(.active):hover {
+            background-color: #f1f5f9;
+            color: #0f766e;
+        }
+        .content-section {
+            display: none;
+        }
+        .content-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .pipeline-step {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .pipeline-step.active {
+            border-color: #14b8a6;
+            background-color: #ccfbf1;
+            transform: translateY(-4px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        }
+        .pipeline-step:not(.active):hover {
+            border-color: #5eead4;
+            transform: translateY(-2px);
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 40vh;
+            max-height: 400px;
+        }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <div class="min-h-screen flex flex-col md:flex-row">
+        <!-- Sidebar Navigation -->
+        <aside class="w-full md:w-64 bg-white border-r border-slate-200 p-4 md:p-6 sticky top-0 h-screen">
+            <h1 class="text-2xl font-bold text-teal-600 mb-2">AutoLinked</h1>
+            <p class="text-xs text-slate-500 mb-8">Interactive Project Showcase</p>
+            <nav id="navigation" class="space-y-2">
+                <a href="#overview" class="nav-link active flex items-center p-3 rounded-lg">
+                    <span class="mr-3">►</span> Overview
+                </a>
+                <a href="#challenge" class="nav-link flex items-center p-3 rounded-lg">
+                    <span class="mr-3">►</span> The Challenge
+                </a>
+                <a href="#solution" class="nav-link flex items-center p-3 rounded-lg">
+                    <span class="mr-3">►</span> How It Works
+                </a>
+                <a href="#tech" class="nav-link flex items-center p-3 rounded-lg">
+                    <span class="mr-3">►</span> Core Technologies
+                </a>
+                <a href="#demo" class="nav-link flex items-center p-3 rounded-lg">
+                    <span class="mr-3">►</span> Live Demo
+                </a>
+                 <a href="#team" class="nav-link flex items-center p-3 rounded-lg">
+                    <span class="mr-3">►</span> The Team
+                </a>
+            </nav>
+            <div class="absolute bottom-6 left-6 text-xs text-slate-400">
+                <p>JIIT, Noida</p>
+                <p>September 2025</p>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 p-6 md:p-10 lg:p-12 overflow-y-auto">
+            <!-- Overview Section -->
+            <section id="overview" class="content-section active">
+                <h2 class="text-4xl font-bold mb-4">Intelligent Multilingual Content Generation and Analysis</h2>
+                <p class="text-lg text-slate-600 mb-8 max-w-4xl">This project introduces "AutoLinked," an intelligent system designed to bridge the communication gap on professional platforms like LinkedIn. It empowers users to transform ideas from their native language—spoken or written—into polished, engaging English posts, and then provides deep, actionable insights into audience feedback and sentiment.</p>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-white p-6 rounded-xl border border-slate-200">
+                        <h3 class="text-xl font-semibold text-teal-700 mb-3">Seamless Content Creation</h3>
+                        <p class="text-slate-600">AutoLinked automates the entire content pipeline, from converting multilingual speech to text, translating it accurately, and refining it into a professional post with appropriate tone and hashtags. This saves time and removes language barriers for professionals worldwide.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl border border-slate-200">
+                        <h3 class="text-xl font-semibold text-teal-700 mb-3">Advanced Engagement Analytics</h3>
+                        <p class="text-slate-600">Go beyond simple "likes." Our system analyzes comments to classify them into positive, negative, or constructive feedback. This nuanced understanding helps users gauge audience reception, identify key discussion points, and refine their communication strategy.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- The Challenge Section -->
+            <section id="challenge" class="content-section">
+                <h2 class="text-4xl font-bold mb-4">The Challenge We're Solving</h2>
+                 <p class="text-lg text-slate-600 mb-8 max-w-4xl">Despite rapid progress in AI, a truly integrated platform for multilingual content creation and nuanced feedback analysis has been missing. AutoLinked directly addresses several key gaps that professionals and organizations face in their digital communication efforts.</p>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 h-full">
+                        <h3 class="font-semibold text-lg mb-2">Translation without Adaptation</h3>
+                        <p class="text-sm text-slate-600">Standard tools offer literal translations, but fail to adapt the tone, style, and structure for professional platforms, often resulting in awkward or ineffective posts.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 h-full">
+                        <h3 class="font-semibold text-lg mb-2">Lack of Domain Focus</h3>
+                        <p class="text-sm text-slate-600">General AI models can write text, but they aren't specialized in creating structured, engagement-oriented content specific to platforms like LinkedIn, including strategic use of hashtags.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 h-full">
+                        <h3 class="font-semibold text-lg mb-2">Basic Sentiment Analysis</h3>
+                        <p class="text-sm text-slate-600">Most tools only classify polarity (positive/negative), missing the crucial category of constructive feedback, which holds valuable insights for improvement and engagement.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 h-full">
+                        <h3 class="font-semibold text-lg mb-2">API Dependency & Cost</h3>
+                        <p class="text-sm text-slate-600">Over-reliance on costly, rigid commercial APIs makes similar systems expensive and hard to customize for academic research or specific enterprise needs.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- How It Works Section -->
+            <section id="solution" class="content-section">
+                <h2 class="text-4xl font-bold mb-4">How It Works: An Interactive Pipeline</h2>
+                <p class="text-lg text-slate-600 mb-8 max-w-4xl">AutoLinked processes user input through a sophisticated, multi-stage AI pipeline. Each step is powered by state-of-the-art models to ensure accuracy and quality from the initial idea to the final analysis. Click on any step below to learn more about the technology behind it.</p>
+
+                <div id="pipeline-container" class="space-y-4 md:space-y-0 md:flex md:items-center md:space-x-4 mb-8">
+                    <div data-step="1" class="pipeline-step active flex-1 text-center p-4 border-2 border-slate-300 rounded-lg bg-white">
+                        <div class="font-semibold">1. Data Collection & Preparation</div>
+                    </div>
+                    <div class="text-2xl text-slate-400 text-center hidden md:block">→</div>
+                    <div data-step="2" class="pipeline-step flex-1 text-center p-4 border-2 border-slate-300 rounded-lg bg-white">
+                        <div class="font-semibold">2. Speech-to-Text & Translation</div>
+                    </div>
+                    <div class="text-2xl text-slate-400 text-center hidden md:block">→</div>
+                     <div data-step="3" class="pipeline-step flex-1 text-center p-4 border-2 border-slate-300 rounded-lg bg-white">
+                        <div class="font-semibold">3. Content Generation</div>
+                    </div>
+                </div>
+                 <div id="pipeline-container-2" class="space-y-4 md:space-y-0 md:flex md:items-center md:space-x-4 mb-8">
+                    <div data-step="4" class="pipeline-step flex-1 text-center p-4 border-2 border-slate-300 rounded-lg bg-white">
+                        <div class="font-semibold">4. Social Media Integration</div>
+                    </div>
+                    <div class="text-2xl text-slate-400 text-center hidden md:block">→</div>
+                    <div data-step="5" class="pipeline-step flex-1 text-center p-4 border-2 border-slate-300 rounded-lg bg-white">
+                        <div class="font-semibold">5. Sentiment & Feedback Analysis</div>
+                    </div>
+                    <div class="text-2xl text-slate-400 text-center hidden md:block">→</div>
+                    <div data-step="6" class="pipeline-step flex-1 text-center p-4 border-2 border-slate-300 rounded-lg bg-white">
+                        <div class="font-semibold">6. Deployment & UI</div>
+                    </div>
+                </div>
+                
+                <div id="pipeline-details" class="bg-white p-8 rounded-xl border border-slate-200 min-h-[200px]">
+                    <!-- Details will be injected here by JS -->
+                </div>
+            </section>
+            
+            <!-- Core Technologies Section -->
+            <section id="tech" class="content-section">
+                <h2 class="text-4xl font-bold mb-4">Core Technologies & Research</h2>
+                 <p class="text-lg text-slate-600 mb-8 max-w-4xl">Our project stands on the shoulders of giants, leveraging cutting-edge, open-source models and research from the AI community. This ensures our system is both powerful and adaptable, built with a foundation of proven, state-of-the-art technologies.</p>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-white p-6 rounded-xl border border-slate-200">
+                        <h3 class="font-bold text-lg mb-2 text-teal-700">LLaMA Models</h3>
+                        <p class="text-sm text-slate-600">We use fine-tuned versions of open and efficient foundation language models from the LLaMA family. Trained on vast public datasets, they provide the generative power to create fluent, contextually-aware, and professional posts from translated text.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl border border-slate-200">
+                        <h3 class="font-bold text-lg mb-2 text-teal-700">Aspect-Based Sentiment Analysis (ABSA)</h3>
+                        <p class="text-sm text-slate-600">Our sentiment analysis module is guided by principles from ABSA research. This allows us to move beyond simple polarity and build a custom classifier that understands nuanced opinions and can identify constructive feedback within comments.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl border border-slate-200">
+                        <h3 class="font-bold text-lg mb-2 text-teal-700">XLM-R (Cross-lingual Models)</h3>
+                        <p class="text-sm text-slate-600">XLM-RoBERTa is a key component for multilingual understanding. Trained on over 100 languages, it provides robust contextual embeddings, enabling our sentiment classifier to accurately interpret user opinions expressed in various languages.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl border border-slate-200">
+                        <h3 class="font-bold text-lg mb-2 text-teal-700">Retrieval-Augmented Generation (RAG)</h3>
+                        <p class="text-sm text-slate-600">The principles of RAG inform our approach to grounding generated content. While not fully implemented for this stage, this framework enhances factual accuracy in knowledge-intensive tasks, a principle we adhere to for quality.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Live Demo Section -->
+            <section id="demo" class="content-section">
+                <h2 class="text-4xl font-bold mb-4">Live Demo Simulator</h2>
+                 <p class="text-lg text-slate-600 mb-8 max-w-4xl">Experience the AutoLinked workflow. This simulator demonstrates how a simple idea, expressed in Hindi, is transformed into a professional LinkedIn post and how the system analyzes the subsequent engagement. Click "Generate Post" to begin.</p>
+                
+                <div class="grid lg:grid-cols-5 gap-8">
+                    <div class="lg:col-span-2 space-y-6">
+                        <div>
+                            <label class="font-semibold block mb-2">1. User Input (Simulated)</label>
+                            <div class="bg-white p-4 rounded-lg border border-slate-200 text-slate-700">
+                                <p class="font-mono text-sm">"नमस्ते, आज मैं अपनी टीम के साथ एक नई AI प्रोजेक्ट की सफलता का जश्न मना रहा हूं। यह सहयोग और कड़ी मेहनत का नतीजा है।"</p>
+                                <p class="text-xs text-slate-500 mt-2">Translation: "Hello, today I am celebrating the success of a new AI project with my team. This is the result of collaboration and hard work."</p>
+                            </div>
+                        </div>
+                        <button id="generate-btn" class="w-full bg-teal-500 hover:bg-teal-600 text-white font-bold py-3 px-4 rounded-lg transition-colors">
+                            Generate Professional Post
+                        </button>
+                         <div id="processing-indicator" class="hidden text-center space-y-2">
+                             <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-teal-500 mx-auto"></div>
+                             <p class="text-sm text-slate-500">Processing through AI pipeline...</p>
+                         </div>
+                    </div>
+
+                    <div class="lg:col-span-3">
+                        <div id="output-container" class="space-y-6 hidden">
+                            <div>
+                                <h3 class="font-semibold mb-2">2. Generated LinkedIn Post</h3>
+                                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                                    <p class="mb-4">Thrilled to announce the successful completion of our latest AI project! 🚀 This achievement is a true testament to the power of collaboration and the incredible dedication of my team.</p>
+                                    <p>Proud of what we've built together and excited for what's next!</p>
+                                    <div class="mt-4 text-sm text-teal-600 font-medium">
+                                        <span>#AI</span> <span>#Teamwork</span> <span>#Innovation</span> <span>#ProjectSuccess</span> <span>#Tech</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold mb-2">3. Engagement Analysis</h3>
+                                 <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                                    <p class="text-sm text-slate-600 mb-4">Simulate different audience responses to see the sentiment analysis in action.</p>
+                                    <div class="flex flex-wrap gap-2 mb-4">
+                                        <button data-scenario="positive" class="scenario-btn flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium py-2 px-3 rounded-md transition">Mostly Positive</button>
+                                        <button data-scenario="negative" class="scenario-btn flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium py-2 px-3 rounded-md transition">Mostly Negative</button>
+                                        <button data-scenario="feedback" class="scenario-btn flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium py-2 px-3 rounded-md transition">Constructive Feedback</button>
+                                    </div>
+                                    <div class="chart-container">
+                                        <canvas id="sentimentChart"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Team Section -->
+            <section id="team" class="content-section">
+                <h2 class="text-4xl font-bold mb-4">Project Team</h2>
+                 <p class="text-lg text-slate-600 mb-8 max-w-4xl">This project is the result of the collaborative effort of a dedicated team of students, under the expert guidance of our supervisor.</p>
+                <div class="bg-white p-8 rounded-xl border border-slate-200">
+                    <h3 class="text-xl font-semibold mb-6">Team Members</h3>
+                    <ul class="space-y-3 list-disc list-inside text-slate-700">
+                        <li>Tejas Tyagi (22103218)</li>
+                        <li>Nikhil Nehra (22104056)</li>
+                        <li>Kripa Aggarwal (9922102063)</li>
+                    </ul>
+                    
+                    <div class="mt-8 pt-6 border-t border-slate-200">
+                         <h3 class="text-xl font-semibold mb-4">Supervisor</h3>
+                         <p class="text-slate-700">Dr. Ankit Vidhyarthi</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const contentSections = document.querySelectorAll('.content-section');
+
+            function updateActiveContent(hash) {
+                let targetHash = hash || window.location.hash || '#overview';
+                if (!document.querySelector(targetHash)) {
+                    targetHash = '#overview';
+                }
+
+                navLinks.forEach(link => {
+                    link.classList.toggle('active', link.getAttribute('href') === targetHash);
+                });
+
+                contentSections.forEach(section => {
+                    section.classList.toggle('active', section.id === targetHash.substring(1));
+                });
+            }
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetHash = this.getAttribute('href');
+                    history.pushState(null, null, targetHash);
+                    updateActiveContent(targetHash);
+                });
+            });
+
+            window.addEventListener('popstate', () => updateActiveContent(window.location.hash));
+            updateActiveContent();
+
+            // Pipeline interaction
+            const pipelineSteps = document.querySelectorAll('.pipeline-step');
+            const pipelineDetailsContainer = document.getElementById('pipeline-details');
+            const stepDetails = {
+                1: { title: "Data Collection & Preparation", content: "We gather and preprocess diverse datasets, including multilingual speech (e.g., Common Voice), professional text from platforms like LinkedIn, and annotated comments for sentiment labeling. This foundational step ensures our models are trained on high-quality, relevant data." },
+                2: { title: "Speech-to-Text & Translation", content: "User's spoken input is first converted into text using advanced Automatic Speech Recognition (ASR) models like Whisper. Then, powerful translation models such as MarianMT are used to accurately translate the text from the source language (e.g., Hindi) to English, preserving the core meaning." },
+                3: { title: "Content Generation & Refinement", content: "The translated text is fed into a fine-tuned Large Language Model (like LLaMA or Mistral). This model has been specifically trained on professional content to generate a polished, platform-ready post, automatically adding relevant hashtags and adjusting the tone for maximum engagement." },
+                4: { title: "Social Media Integration", content: "The system is designed to integrate with social media APIs, such as the LinkedIn API. This allows for the automated posting of the generated content directly to the user's profile, streamlining the entire workflow from idea to publication." },
+                5: { title: "Sentiment & Feedback Analysis", content: "After a post is published, the system fetches comments and feeds them into our custom-trained classifier. Using models like XLM-RoBERTa, it categorizes each comment as Positive, Negative, or Constructive Feedback, providing nuanced insights beyond simple polarity." },
+                6: { title: "Deployment & User Interface", content: "The entire pipeline is deployed as a user-friendly web application, potentially using frameworks like Streamlit or a custom front-end. A dashboard visualizes engagement metrics and sentiment trends over time, providing users with actionable analytics." }
+            };
+
+            function updatePipelineDetails(step) {
+                pipelineSteps.forEach(s => s.classList.remove('active'));
+                const activeStepElement = document.querySelector(`.pipeline-step[data-step="${step}"]`);
+                if (activeStepElement) {
+                     activeStepElement.classList.add('active');
+                }
+               
+                const details = stepDetails[step];
+                pipelineDetailsContainer.innerHTML = `
+                    <h3 class="text-2xl font-bold text-teal-700 mb-3">${details.title}</h3>
+                    <p class="text-slate-600">${details.content}</p>
+                `;
+            }
+
+            pipelineSteps.forEach(step => {
+                step.addEventListener('click', function () {
+                    const stepNumber = this.dataset.step;
+                    updatePipelineDetails(stepNumber);
+                });
+            });
+            updatePipelineDetails(1);
+
+            // Demo Simulator
+            const generateBtn = document.getElementById('generate-btn');
+            const processingIndicator = document.getElementById('processing-indicator');
+            const outputContainer = document.getElementById('output-container');
+            const scenarioBtns = document.querySelectorAll('.scenario-btn');
+            let sentimentChart = null;
+
+            const chartData = {
+                positive: { labels: ['Positive', 'Negative', 'Feedback'], data: [75, 10, 15], colors: ['#10b981', '#ef4444', '#3b82f6'] },
+                negative: { labels: ['Positive', 'Negative', 'Feedback'], data: [20, 65, 15], colors: ['#10b981', '#ef4444', '#3b82f6'] },
+                feedback: { labels: ['Positive', 'Negative', 'Feedback'], data: [30, 10, 60], colors: ['#10b981', '#ef4444', '#3b82f6'] },
+            };
+            
+            function createOrUpdateChart(scenario) {
+                const { labels, data, colors } = chartData[scenario];
+                const ctx = document.getElementById('sentimentChart').getContext('2d');
+
+                if (sentimentChart) {
+                    sentimentChart.data.labels = labels;
+                    sentimentChart.data.datasets[0].data = data;
+                    sentimentChart.data.datasets[0].backgroundColor = colors;
+                    sentimentChart.update();
+                } else {
+                    sentimentChart = new Chart(ctx, {
+                        type: 'doughnut',
+                        data: {
+                            labels: labels,
+                            datasets: [{
+                                label: 'Comment Sentiment',
+                                data: data,
+                                backgroundColor: colors,
+                                borderColor: '#fff',
+                                borderWidth: 4,
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            cutout: '60%',
+                            plugins: {
+                                legend: {
+                                    position: 'bottom',
+                                },
+                                tooltip: {
+                                    callbacks: {
+                                        label: function (context) {
+                                            return `${context.label}: ${context.raw}%`;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    });
+                }
+            }
+
+            generateBtn.addEventListener('click', function () {
+                outputContainer.classList.add('hidden');
+                processingIndicator.classList.remove('hidden');
+                generateBtn.disabled = true;
+
+                setTimeout(() => {
+                    processingIndicator.classList.add('hidden');
+                    outputContainer.classList.remove('hidden');
+                    generateBtn.disabled = false;
+                    createOrUpdateChart('positive');
+                }, 2000);
+            });
+
+            scenarioBtns.forEach(btn => {
+                btn.addEventListener('click', function () {
+                    const scenario = this.dataset.scenario;
+                    createOrUpdateChart(scenario);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

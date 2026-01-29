@@ -1,0 +1,14 @@
+multilingual-gen/
+├─ requirements.txt
+├─ README.md
+├─ app.py                 # end-to-end demo CLI
+├─ stt_simulate.py        # simulated STT (or whisper optional)
+├─ translate.py           # Hi -> En translation (MarianMT)
+├─ generate_post.py       # generation using Flan-T5-small
+├─ sentiment_train.py     # small trainer for sentiment classifier
+├─ sentiment_infer.py     # inference using saved sentiment model
+├─ data/
+│  ├─ comments_train.csv  # small demo training CSV (sample below)
+│  └─ comments_test.csv   # small test CSV (sample below)
+└─ models/
+   └─ sentiment_model/    # saved after training
